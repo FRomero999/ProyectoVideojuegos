@@ -23,5 +23,46 @@ function getGameById(id) {
   return getGames().find(game => game.id === id);
 }
 
+function deleteGameById(id) {
+  const games = getGames();
+  let gamesAfter = games.filter( game => game.id != id )
+  saveGames(gamesAfter)
+}
 
-module.exports = { getGames, getGameById };
+/**
+ * Guarda el array completo de juegos en games.json
+ * @param {Array} games Lista de juegos
+ */
+function saveGames(games) {
+  fs.writeFileSync(path.join(dataDir, 'games.json'), JSON.stringify(games, null, 2) + '\n');
+}
+
+/**
+ * Añade un juego nuevo al JSON y devuelve el juego creado
+ * @param {Object} datos Datos del formulario
+ * @returns {Object} Juego guardado
+ */
+function saveGame(datos) {
+  const games = getGames();
+  const ranking = games.length
+    ? Math.max(...games.map(juego => juego.ranking)) + 1
+    : 1;
+
+  const juego = {
+    id: datos.id,
+    ranking,
+    categoria: datos.categoria,
+    image: datos.image || `https://picsum.photos/seed/${datos.id}/400/500`,
+    alt: `Cover art for ${datos.title}`,
+    title: datos.title,
+    description: datos.description || '',
+    metacritic: Number(datos.metacritic)
+  };
+
+  games.push(juego);
+  saveGames(games);
+  return juego;
+}
+
+
+module.exports = { getGames, saveGame, getGameById, deleteGameById };

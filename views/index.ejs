@@ -1,16 +1,24 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 
 <head>
-  <link rel='stylesheet' href='/stylesheets/style.css' />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Arcade Ledger · Video Game Rankings</title>
+  <link rel="stylesheet" href="/stylesheets/style.css">
 </head>
 
 <body>
 
-  <%- include("partials/header") %> 
+  <!-- Cabecera: marca del ranking y navegación principal -->
+  <%- include("partials/header") %>
 
-  <%- include("partials/ranking") %>
+  <!-- Contenido principal: ranking semanal -->
+  <main class="principal">
+    <%- include("partials/ranking") %>
+  </main>
 
+  <!-- Pie: créditos y nota de actualización -->
   <%- include("partials/footer") %>
 
   <script src="/javascripts/app.js"></script>

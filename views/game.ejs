@@ -1,16 +1,41 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 
 <head>
-  <link rel='stylesheet' href='/stylesheets/style.css' />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= game.title %> · Arcade Ledger</title>
+  <link rel="stylesheet" href="/stylesheets/style.css">
 </head>
 
 <body>
 
-  <%- include("partials/header") %> 
+  <!-- Cabecera común -->
+  <%- include("partials/header") %>
 
-  <h1><%= game.title %> </h1>
+  <!-- Detalle: carátula a la izquierda y ficha a la derecha -->
+  <main class="principal">
+    <article class="detalle">
 
+      <figure class="caratula">
+          <img src="<%= game.image %>"
+               alt="<%= game.alt %>"
+               width="400"
+               height="500">
+        <figcaption><%= game.title %> · <%= game.metacritic %></figcaption>
+      </figure>
+
+      <div class="ficha">
+        <h1><%= game.title %></h1>
+        <p class="ficha-meta"><%= game.categoria %> · Metacritic <%= game.metacritic %></p>
+        <p><%- game.description %></p>
+        <a class="volver" href="/">← Back to ranking</a>
+      </div>
+
+    </article>
+  </main>
+
+  <!-- Pie común -->
   <%- include("partials/footer") %>
 
   <script src="/javascripts/app.js"></script>

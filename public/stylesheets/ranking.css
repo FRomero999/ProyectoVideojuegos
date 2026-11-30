@@ -1,73 +1,86 @@
-section.ranking{
-    margin:auto;
-    display:flex;
-    flex-direction: column;
-    gap:2rem;
-    justify-content: center;
-    align-items: center;
-    min-height: 100vh;
-    max-width: var(--ancho_pagina);
+section.ranking {
+  max-width: var(--ancho_pagina);
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
 
-    div.ranking-inner{
-        display:flex;
-        flex-wrap: wrap;
-        flex-direction: row;
-        justify-content: center;
-        gap:1rem;
+  div.ranking-lista {
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
 
-        a{
-            display:block;
-            height: 400px;
-            position: relative;
+    a.ranking-item {
+      display: block;
+      position: relative;
+      color: white;
+      text-decoration: none;
+      height:300px;
 
-            &:has(div.ranking-inner-game.top){
-                box-shadow: 0 0 5px 3px yellow;
-            
-                &::after{
-                    content: "top";
-                    display: block;
-                    position: absolute;
-                    top:0;
-                    right:0;
-                    padding:0.3rem;
-                    background-color: yellow;
-                    color:black;
-                    font-weight: bold;
-                }
-            
-            }
-        }
+      &.top::after {
+        content: "top";
+        position: absolute;
+        top: 0;
+        right: 0;
+        z-index: 1;
+        padding: 0.3rem;
+        background-color: var(--color_resaltar);
+        color: var(--color_fondo);
+        font-weight: bold;
+      }
+
+    }
+  }
+
+  .caratula {
+    margin: 0;
+    width: 100%;
+    height: 100%;
+    position:relative;
+
+    img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: var(--radio_tarjeta);
+      filter: grayscale(1);
+      transition: filter 0.3s, transform 0.3s;
     }
 
-    div.ranking-inner-game{
-        width:var(--ancho_tarjeta);
-        position:relative;
-        transition:0.3s;
-        filter:grayscale(1);
-        height:100%;
-
-        &:hover{
-            filter:none;
-            transform:scale(1.05);
-        }
-
-        img{
-            position:absolute;
-            width:100%;
-            height:100%;
-            inset:0;
-            object-fit: cover;
-        }  
-
-        h5{
-            position:absolute;
-            bottom:5px;
-            right:0px;
-            margin:0;
-            max-width:80%;
-            padding:0.5rem;
-            background-color:var(--color_primer_plano);
-            color:var(--color_fondo);
-        }
+    figcaption {
+      position:absolute;
+      bottom:0.5rem;
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.5rem 0;
+      font-weight: 600;
     }
+
+    &:hover img {
+      filter: none;
+      transform: scale(1.05);
+    }
+  }
+}
+
+
+@media (min-width: 600px){
+  section.ranking {
+    div.ranking-lista {
+      grid-template-columns: 1fr 1fr 1fr;
+    }
+  }
+}
+
+@media (min-width: 1000px){
+  section.ranking {
+    div.ranking-lista {
+      grid-template-columns: 1fr 1fr 1fr 1fr 1fr;
+    }
+  }
 }

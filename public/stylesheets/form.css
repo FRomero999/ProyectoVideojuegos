@@ -1,0 +1,87 @@
+section.alta {
+    
+    max-width: var(--ancho_pagina);
+    margin: 0 auto;
+    padding: 2rem 1.5rem;
+    text-align: center;
+  
+    .formulario {
+      display: grid;
+      margin:auto;
+      gap: 0.75rem;
+      max-width: 600px;
+  
+      label {
+        font-weight: 600;
+      }
+  
+      input,
+      select,
+      textarea {
+        width: 100%;
+        box-sizing: border-box;
+        padding: 0.6rem;
+        border: 1px solid var(--color_primer_plano);
+        border-radius: var(--radio_tarjeta);
+        font-family: inherit;
+        font-size: 1rem;
+      }
+  
+      textarea {
+        resize: vertical;
+      }
+    }
+ 
+    .volver {
+      display: inline-block;
+      margin-top: 1rem;
+      color: var(--color_primer_plano);
+    }
+  }
+
+  
+  section:has(form){
+    button {
+      justify-self: start;
+      padding: 0.7rem 1.4rem;
+      border: none;
+      border-radius: var(--radio_tarjeta);
+      background-color: var(--color_resaltar);
+      color: var(--color_fondo);
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    button:hover {
+      filter: brightness(0.9);
+    }
+  }
+
+  ul.error-list{
+    background-color: red;
+    padding:1rem;
+    list-style-type: none;
+    padding:0;
+    display:grid;
+    border-radius: 1rem;
+    margin:2rem;
+
+    li{
+      padding:1rem;
+      color: white;
+      font-weight: bold;
+    }
+  }
+
+
+  @media (min-width: 600px) {
+    section.alta .formulario {
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+  
+      button {
+        grid-column: 2;
+      }
+    }
+  }
+  

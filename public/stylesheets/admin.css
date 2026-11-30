@@ -1,0 +1,32 @@
+h1{
+    text-align: center;
+}
+
+table {
+    /* width: calc(var(--ancho_pagina) - 20rem) ;*/
+    width : clamp( 500px, 75%, var(--ancho_pagina) );    
+    margin: auto;
+    border-collapse: collapse;
+
+
+    th,
+    td {
+        border: 1px solid #ccc;
+        padding: 8px;
+        text-align: left;
+    }
+
+    th {
+        background-color: var(--color_resaltar);
+        color: black;
+    }
+
+    tr:nth-child(even) {
+        background-color: #6c6c6c;
+        color: white;
+    }
+
+    tr:hover {
+        background-color: #ddd;
+    }
+}

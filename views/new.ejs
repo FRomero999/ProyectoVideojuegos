@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<% 
+    const listaErrores = (typeof errores !== "undefined" && errores) ? errores : [];
+%> 
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Add a game · Arcade Ledger</title>
+    <link rel="stylesheet" href="/stylesheets/style.css">
+</head>
+
+<body>
+
+    <!-- Cabecera común -->
+    <%- include("partials/header") %>
+
+        <!-- Alta de un juego: los name coinciden con las claves del JSON -->
+        <main class="principal">
+            <section class="alta">
+                <h1>Add a game</h1>
+                <p>Register a new release in the Arcade Ledger ranking.</p>
+
+                <form action="/games" method="POST" class="formulario" id="new_form">
+
+                    <div>
+                        <label for="id">Url</label>
+                        <input type="text" id="id" name="id" title="Only lowercase letters, numbers and hyphens"
+                            placeholder="hollow-knight">
+                    </div>
+                    <div>
+                        <label for="title">Title</label>
+                        <input type="text" id="title" name="title" title="This is the title of the game" required
+                            minlength="2" maxlength="80" placeholder="Hollow Knight">
+                    </div>
+                    <div>
+                        <label for="categoria">Category</label>
+                        <select id="categoria" name="categoria" required>
+                            <option value="action">Action-Adventure</option>
+                            <option value="rpg">RPG</option>
+                            <option value="mmorpt">MMORPG</option>
+                            <option value="fight">Fighting</option>
+                            <option value="shooter">Tactical Shooter</option>
+                            <option value="simulation">Simulation</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="metacritic">Metacritic score (0-100)</label>
+                        <input type="number" id="metacritic" name="metacritic" min="0" max="100" step="1" required>
+                    </div>
+                    <div>
+                        <label for="image">Cover image URL (optional)</label>
+                        <input type="url" id="image" name="image"
+                            placeholder="https://picsum.photos/seed/my-game/400/500">
+                    </div>
+                    <div>
+                        <label for="description">Description (optional)</label>
+                        <textarea id="description" name="description" rows="4"></textarea>
+                    </div>
+
+
+                </form>
+
+
+                <div>
+                    Available:
+                    <label for="available_yes">
+                        Yes
+                        <input form="new_form" type="radio" id="available_yes" name="available" value="1" >
+                    </label>
+                    <label for="available_no">
+                        No
+                        <input form="new_form" type="radio" id="available_no" name="available" value="0" >
+                    </label>
+                </div>
+
+                <div>
+                    <button type="submit" form="new_form"><img src="/images/floppy-disk.png" alt=""><br>Save game</button>
+                </div>
+
+                <% if (listaErrores.length > 0) { %>
+                <ul class="error-list">
+                    <% listaErrores.forEach(error => { %>
+                        <li><%= error %></li>
+                    <% }) %>
+                </ul>
+                <% } %>
+
+                <a class="volver" href="/">← Back to ranking</a>
+            </section>
+            
+        </main>
+
+        <!-- Pie común -->
+        <%- include("partials/footer") %>
+
+            <script src="/javascripts/app.js"></script>
+</body>
+
+</html>

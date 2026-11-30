@@ -68,5 +68,25 @@
     "title": "Baldur's Gate 3",
     "description": "Larian Studios' story-rich, party-based RPG set in the universe of Dungeons & Dragons, where your choices shape a tale of fellowship, betrayal, survival, and absolute power.",
     "metacritic": 76
+  },
+  {
+    "id": "hollow-knight",
+    "ranking": 8,
+    "categoria": "action",
+    "image": "https://picsum.photos/seed/hollow-knight/400/500",
+    "alt": "Cover art for Hollow-Knight",
+    "title": "Hollow-Knight",
+    "description": "rewqeweweqweqweqweqw",
+    "metacritic": 99
+  },
+  {
+    "id": "gta6",
+    "ranking": 9,
+    "categoria": "rpg",
+    "image": "https://tse3.mm.bing.net/th/id/OIP.GJPrjVT6ybIiGsiqaG5_HQHaIM?r=0&rs=1&pid=ImgDetMain&o=7&rm=3",
+    "alt": "Cover art for Grand Thefth Auto VI",
+    "title": "Grand Thefth Auto VI",
+    "description": "Grand Theft Auto VI es un videojuego de acción y aventura en mundo abierto desarrollado por Rockstar Games y programado para lanzarse el 19 de noviembre de 2026. \r\n\r\nEs la octava entrega principal de la serie Grand Theft Auto y sigue a Jason Duval y Lucía Caminos, una pareja de criminales atrapada en una conspiración que se extiende por el estado ficticio de Leonida, inspirado en Florida. \r\n\r\nEl título es para un jugador y permite explorar libremente Vice City y otras regiones con gran detalle y realismo.",
+    "metacritic": 98
   }
 ]

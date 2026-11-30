@@ -1,0 +1,40 @@
+article.detalle {
+  max-width: var(--ancho_pagina);
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 2rem;
+  align-items: start;
+
+  .caratula {
+    margin: 0;
+
+    img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: var(--radio_tarjeta);
+    }
+
+    figcaption {
+      padding: 0.5rem 0;
+      font-weight: 600;
+    }
+  }
+
+  .ficha {
+    h1 {
+      margin-top: 0;
+    }
+
+    .ficha-meta {
+      color: var(--color_resaltar);
+      font-weight: 600;
+    }
+  }
+
+  .volver {
+    color: var(--color_primer_plano);
+  }
+}

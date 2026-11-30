@@ -1,20 +1,21 @@
-  <!-- Ranking semanal: lanzamientos destacados de noviembre de 2026 -->
-  <section class="ranking">
-    <h2>November 2026 Standouts</h2>
-    <p>Three releases already out this month, ranked from critic reviews and player scores.</p>    
-    <div class="ranking-inner">      
-      
-        <% games.forEach(g => { %>
-      
-        <a href="/game/<%= g.id %>">
-          <div class="ranking-inner-game <%= (g.metacritic>95)?'top':'' %>">
-            <img src="<%= g.image %>"
-              alt="<%= g.alt %>">
-            <h5><%= g.title %> </h5>
-          </div>
-        </a>       
-      
-      <% }) %>
+<!-- Ranking semanal: lanzamientos destacados de noviembre de 2026 -->
+<section class="ranking">
+  <h2>November 2026 Standouts</h2>
+  <p>Three releases already out this month, ranked from critic reviews and player scores.</p>
 
+  <!-- Lista de juegos: cada tarjeta es un elemento de lista -->
+  <div class="ranking-lista">
+    <% games.forEach(g => { %>
+      <a href="/game/<%= g.id %>" class="ranking-item <%= (g.metacritic > 95) ? 'top' : '' %>">
+          <!-- Carátula autocontenida con pie de foto -->
+          <figure class="caratula">
+            <img src="<%= g.image %>" alt="<%= g.alt %>" >
+            <figcaption>
+              <span class="caratula-titulo"><%= g.title %></span>
+              <span class="caratula-puntuacion"><%= g.metacritic %></span>
+            </figcaption>
+          </figure>
+      </a>
+    <% }) %>
     </div>
-  </section>
+</section>

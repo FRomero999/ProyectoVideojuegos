@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin</title>
+  <link rel="stylesheet" href="/stylesheets/style.css">
+</head>
+
+<body>
+
+  <!-- Cabecera común -->
+  <%- include("partials/header") %>
+
+  <main>
+        <h1>Panel de administración</h1>
+
+        <table id="admin-table">
+            <caption>Listado de juegos</caption>
+            <colgroup>
+                <col style="background-color:green">
+                <col colspan="3">
+            </colgroup>
+            <thead>
+                <tr>
+                    <th>Id</th>
+                    <th>Title</th>
+                    <th>Category</th>
+                    <th>Image</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                <% games.forEach(game => { %>
+                    <tr>
+                        <td><%= game.id %></td>
+                        <td><%= game.title %></td>
+                        <td><%= game.categoria %></td>
+                        <td><img src="<%= game.image %>" height="50" alt=""></td>
+                        <td>
+                            <a href="/juegos/<%= game.id %>/borrar">Borrar</a>
+                            <form action="/juegos/borrar" method="POST">
+                                <input type="hidden" name="id" value="<%= game.id %>">
+                                <button>Borrar</button>
+                            </form>
+                        </td>
+                    </tr>                
+                <% }) %>
+
+            </tbody>
+        </table>
+  </main>
+
+  <!-- Pie común -->
+  <%- include("partials/footer") %>
+
+  <script src="/javascripts/app.js"></script>
+</body>
+
+</html>
