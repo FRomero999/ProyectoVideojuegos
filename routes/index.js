@@ -1,6 +1,7 @@
 var express = require('express');
 var router = express.Router();
 var data = require('../data/data');
+var Auth = require('../middleware/auth');
 
 
 /* GET home page. */
@@ -20,12 +21,34 @@ router.get('/game/:id', function(req, res, next) {
   }
 });
 
+/* GET login */
+router.get('/login', function (req, res, next) {
+  res.render('login');
+});
+
+/* POST login */
+router.post('/login', function (req, res, next) {
+  if (data.validateUser(req.body.user, req.body.pass)) {
+    req.session.logged = true;
+    res.redirect('/admin');
+  } else {
+    res.render('login', { errores: ['User not found'] });
+  }
+});
+
+/* GET logout */
+router.get('/logout', function (req, res, next) {
+  req.session.destroy(function () {
+    res.redirect('/');
+  });
+});
+
 /* GET formulario de alta. */
-router.get('/games/new', function (req, res, next) {
+router.get('/games/new', Auth, function (req, res, next) {
   res.render('new');
 });
 
-router.post('/games', function(req,res,next){
+router.post('/games', Auth, function(req,res,next){
   console.log( req.body );
   const errores= [];
 
@@ -50,13 +73,14 @@ router.post('/games', function(req,res,next){
 });
 
 /* GET admin */
-router.get('/admin', function (req, res, next) {
+router.get('/admin', Auth, function (req, res, next) {
   const games = data.getGames();
-  res.render('admin', { games });
+  const categories = data.getCategories();
+  res.render('admin', { games, categories });
 });
 
 /* POST borrado */
-router.post("/juegos/borrar",function(req,res,next){
+router.post("/juegos/borrar", Auth, function(req,res,next){
   console.log(req.body.id);
   data.deleteGameById(req.body.id);
   res.redirect("/admin");

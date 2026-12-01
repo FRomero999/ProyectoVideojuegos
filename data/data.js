@@ -5,6 +5,16 @@ const path = require('path');
 
 const dataDir = path.join(__dirname);
 
+/* Usuario administrador interno */
+const ADMIN = { user: 'admin', pass: 'admin' };
+
+/**
+ * Valida las credenciales del administrador
+ */
+function validateUser(user, pass) {
+  return user === ADMIN.user && pass === ADMIN.pass;
+}
+
 /**
  * Reads and returns the content of games.json
  * @returns {Array} Array of game objects
@@ -65,4 +75,13 @@ function saveGame(datos) {
 }
 
 
-module.exports = { getGames, saveGame, getGameById, deleteGameById };
+/**
+ * Devuelve un Set con las categorías distintas de los juegos
+ * @returns {Set<string>} Categorías únicas
+ */
+function getCategories() {
+  return new Set(getGames().map(game => game.categoria));
+}
+
+
+module.exports = { getGames, saveGame, getGameById, deleteGameById, validateUser, getCategories };

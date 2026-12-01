@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<%
+    const listaErrores = (typeof errores !== "undefined" && errores) ? errores : [];
+%>
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Login · Arcade Ledger</title>
+    <link rel="stylesheet" href="/stylesheets/style.css">
+</head>
+
+<body>
+
+    <!-- Cabecera común -->
+    <%- include("partials/header") %>
+
+    <main class="principal">
+        <section class="alta">
+            <h1>Login</h1>
+            <p>Sign in to manage the Arcade Ledger ranking.</p>
+
+            <form action="/login" method="POST" class="formulario">
+                <div>
+                    <label for="user">User</label>
+                    <input type="text" id="user" name="user" required placeholder="admin">
+                </div>
+                <div>
+                    <label for="pass">Password</label>
+                    <input type="password" id="pass" name="pass" required placeholder="******">
+                </div>
+
+                <div>
+                    <button type="submit">Sign in</button>
+                </div>
+            </form>
+
+            <% if (listaErrores.length > 0) { %>
+            <ul class="error-list">
+                <% listaErrores.forEach(error => { %>
+                    <li><%= error %></li>
+                <% }) %>
+            </ul>
+            <% } %>
+
+            <a class="volver" href="/">← Back to ranking</a>
+        </section>
+    </main>
+
+    <!-- Pie común -->
+    <%- include("partials/footer") %>
+
+    <script src="/javascripts/app.js"></script>
+</body>
+
+</html>

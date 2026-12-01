@@ -6,7 +6,7 @@
   <!-- Lista de juegos: cada tarjeta es un elemento de lista -->
   <div class="ranking-lista">
     <% games.forEach(g => { %>
-      <a href="/game/<%= g.id %>" class="ranking-item <%= (g.metacritic > 95) ? 'top' : '' %>">
+      <a href="/game/<%= g.id %>" class="ranking-item <%= (g.metacritic > 95) ? 'top' : '' %>" data-category="<%= g.categoria %>">
           <!-- Carátula autocontenida con pie de foto -->
           <figure class="caratula">
             <img src="<%= g.image %>" alt="<%= g.alt %>" >

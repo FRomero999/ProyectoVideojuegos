@@ -2,6 +2,68 @@ h1{
     text-align: center;
 }
 
+.boton-nuevo {
+    display: flex;
+    justify-content: center;
+    width: fit-content;
+    margin: 1rem auto;
+    padding: .6rem 1.2rem;
+    background-color: var(--color_resaltar);
+    color: black;
+    border-radius: var(--radio_tarjeta);
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.filtro-categoria {
+    display: block;
+    margin: 1rem auto;
+    padding: .6rem 1.2rem;
+    background-color: var(--color_fondo);
+    color: var(--color_primer_plano);
+    border: 1px solid var(--color_resaltar);
+    border-radius: var(--radio_tarjeta);
+    font-family: inherit;
+    font-size: 1rem;
+    cursor: pointer;
+}
+
+.oculto {
+    display: none;
+}
+
+.acciones {
+    opacity:0;
+    transition:0.3s;
+    form {
+        margin: 1rem 0 0 0;
+    }
+}
+
+.enlace-borrar,
+.boton-borrar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: .4rem .9rem;
+    border: 1px solid var(--color_peligro);
+    border-radius: var(--radio_tarjeta);
+    background-color: transparent;
+    color: var(--color_peligro);
+    font-family: inherit;
+    font-size: .9rem;
+    font-weight: bold;
+    text-decoration: none;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.enlace-borrar:hover,
+.boton-borrar:hover {
+    background-color: var(--color_peligro);
+    color: var(--color_titulos);
+}
+
 table {
     /* width: calc(var(--ancho_pagina) - 20rem) ;*/
     width : clamp( 500px, 75%, var(--ancho_pagina) );    
@@ -28,5 +90,8 @@ table {
 
     tr:hover {
         background-color: #ddd;
+        .acciones { 
+            opacity:1; 
+        }
     }
 }

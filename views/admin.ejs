@@ -10,11 +10,22 @@
 
 <body>
 
-  <!-- Cabecera común -->
-  <%- include("partials/header") %>
+  <!-- Cabecera propia del panel de administración -->
+  <%- include("partials/header-admin") %>
 
   <main>
         <h1>Panel de administración</h1>
+
+        <!-- Acceso al formulario de alta, encima de la tabla -->
+        <a href="/games/new" class="boton-nuevo">New game</a>
+
+        <!-- Filtro por categoría -->
+        <select id="filtro-categoria" class="filtro-categoria" name="categoria">
+            <option value="">All categories</option>
+            <% categories.forEach(categoria => { %>
+                <option value="<%= categoria %>"><%= categoria %></option>
+            <% }) %>
+        </select>
 
         <table id="admin-table">
             <caption>Listado de juegos</caption>
@@ -33,16 +44,16 @@
             </thead>
             <tbody>
                 <% games.forEach(game => { %>
-                    <tr>
+                    <tr class="fila-juego" data-category="<%= game.categoria %>">
                         <td><%= game.id %></td>
                         <td><%= game.title %></td>
                         <td><%= game.categoria %></td>
                         <td><img src="<%= game.image %>" height="50" alt=""></td>
-                        <td>
-                            <a href="/juegos/<%= game.id %>/borrar">Borrar</a>
+                        <td class="acciones">
+                            <a class="enlace-borrar" href="/juegos/<%= game.id %>/borrar">Borrar</a>
                             <form action="/juegos/borrar" method="POST">
                                 <input type="hidden" name="id" value="<%= game.id %>">
-                                <button>Borrar</button>
+                                <button class="boton-borrar">Borrar</button>
                             </form>
                         </td>
                     </tr>                
