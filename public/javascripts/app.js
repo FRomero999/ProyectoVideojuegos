@@ -28,7 +28,9 @@ document.querySelector("#admin-table")?.addEventListener("submit",(ev)=>{
  * 5. Se utiliza classList.add / classList.remove para aplicar o quitar la clase
  *    "oculto", que oculta la fila mediante CSS (display: none).
  */
-document.querySelector("#filtro-categoria")?.addEventListener("change", () => {
+const filtroCategoria = document.querySelector("#filtro-categoria");
+
+    filtroCategoria?.addEventListener("change", () => {
         const categoria = filtroCategoria.value;
         document.querySelectorAll("#admin-table tbody tr").forEach(fila => {
             const visible = !categoria || (fila.dataset.category === categoria);
