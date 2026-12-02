@@ -1,23 +1,34 @@
-/* Data module: provides access to JSON data files for use in controllers */
+/*
+ * Módulo de acceso a datos.
+ * Lee y escribe la información de los videojuegos almacenada en games.json
+ * y gestiona la validación del usuario administrador.
+ */
 
 const fs = require('fs');
 const path = require('path');
 
 const dataDir = path.join(__dirname);
 
-/* Usuario administrador interno */
+/*
+ * Credenciales del administrador (usuario fijo para el entorno de aprendizaje).
+ * En un proyecto real estas credenciales irían en una base de datos y hasheadas.
+ */
 const ADMIN = { user: 'admin', pass: 'admin' };
 
 /**
- * Valida las credenciales del administrador
+ * Valida las credenciales del administrador.
+ * Compara el usuario y la contraseña recibidos con los valores fijos de ADMIN.
+ * @param {string} user Nombre de usuario
+ * @param {string} pass Contraseña
+ * @returns {boolean} true si las credenciales son correctas, false en caso contrario
  */
 function validateUser(user, pass) {
   return user === ADMIN.user && pass === ADMIN.pass;
 }
 
 /**
- * Reads and returns the content of games.json
- * @returns {Array} Array of game objects
+ * Lee y devuelve el contenido completo de games.json.
+ * @returns {Array} Array de objetos de juego
  */
 function getGames() {
   const raw = fs.readFileSync(path.join(dataDir, 'games.json'), 'utf8');
@@ -25,14 +36,19 @@ function getGames() {
 }
 
 /**
- * Returns a single game by its id
- * @param {string} id Game identifier
- * @returns {Object|undefined} Matching game object
+ * Devuelve un único juego buscado por su id.
+ * @param {string} id Identificador del juego
+ * @returns {Object|undefined} Objeto del juego si se encuentra, undefined si no existe
  */
 function getGameById(id) {
   return getGames().find(game => game.id === id);
 }
 
+/**
+ * Elimina un juego de games.json por su id.
+ * Lee el listado actual, filtra el juego con el id indicado y guarda el resultado.
+ * @param {string} id Identificador del juego a eliminar
+ */
 function deleteGameById(id) {
   const games = getGames();
   let gamesAfter = games.filter( game => game.id != id )
@@ -40,17 +56,19 @@ function deleteGameById(id) {
 }
 
 /**
- * Guarda el array completo de juegos en games.json
- * @param {Array} games Lista de juegos
+ * Guarda el array completo de juegos en el archivo games.json.
+ * Sobrescribe el archivo con el JSON formateado (indentado con 2 espacios).
+ * @param {Array} games Lista de juegos a persistir
  */
 function saveGames(games) {
   fs.writeFileSync(path.join(dataDir, 'games.json'), JSON.stringify(games, null, 2) + '\n');
 }
 
 /**
- * Añade un juego nuevo al JSON y devuelve el juego creado
- * @param {Object} datos Datos del formulario
- * @returns {Object} Juego guardado
+ * Añade un juego nuevo al JSON y devuelve el juego creado.
+ * Calcula el ranking automáticamente como el siguiente número tras el máximo existente.
+ * @param {Object} datos Datos del formulario (id, categoria, title, description, metacritic, image)
+ * @returns {Object} Juego guardado con ranking y ruta de imagen asignadas
  */
 function saveGame(datos) {
   const games = getGames();
@@ -76,8 +94,9 @@ function saveGame(datos) {
 
 
 /**
- * Devuelve un Set con las categorías distintas de los juegos
- * @returns {Set<string>} Categorías únicas
+ * Devuelve un Set con las categorías distintas de los juegos.
+ * Útil para mostrar el filtro o listado de categorías en el panel de administración.
+ * @returns {Set<string>} Conjunto de categorías únicas
  */
 function getCategories() {
   return new Set(getGames().map(game => game.categoria));

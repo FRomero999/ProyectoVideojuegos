@@ -23,6 +23,24 @@ app.use(session({
   saveUninitialized: false
 }));
 
+/*
+ * Cómo se inicia la sesión:
+ * -------------------------
+ * 1. express-session crea una sesión del lado del servidor para cada cliente.
+ *    La cookie de sesión (connect.sid) se envía al navegador y se devuelve en
+ *    cada petición subsiguiente, permitiendo identificar al usuario.
+ * 2. 'secret' es la clave usada para firmar la cookie de sesión y evitar que
+ *    sea manipulada desde el cliente.
+ * 3. resave: false evita guardar la sesión en el servidor si no ha sido modificada.
+ * 4. saveUninitialized: false evita crear sesiones para usuarios que no han
+ *    iniciado sesión (ahorra recursos).
+ *
+ * La sesión se "inicia" realmente en la ruta POST /login (routes/index.js):
+ * cuando las credenciales son correctas, se establece req.session.logged = true.
+ * A partir de ese momento, la sesión se considera autenticada y el middleware
+ * Auth permite el acceso a rutas protegidas.
+ */
+
 // Expone la sesión a las plantillas para mostrar login o logout
 app.use(function (req, res, next) {
   res.locals.session = req.session;

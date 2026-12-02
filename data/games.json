@@ -88,5 +88,15 @@
     "title": "Grand Thefth Auto VI",
     "description": "Grand Theft Auto VI es un videojuego de acción y aventura en mundo abierto desarrollado por Rockstar Games y programado para lanzarse el 19 de noviembre de 2026. \r\n\r\nEs la octava entrega principal de la serie Grand Theft Auto y sigue a Jason Duval y Lucía Caminos, una pareja de criminales atrapada en una conspiración que se extiende por el estado ficticio de Leonida, inspirado en Florida. \r\n\r\nEl título es para un jugador y permite explorar libremente Vice City y otras regiones con gran detalle y realismo.",
     "metacritic": 98
+  },
+  {
+    "id": "gdfgdfgfd",
+    "ranking": 10,
+    "categoria": "action",
+    "image": "https://picsum.photos/seed/gdfgdfgfd/400/500",
+    "alt": "Cover art for gdfgdfgdf",
+    "title": "gdfgdfgdf",
+    "description": "",
+    "metacritic": 62
   }
 ]
