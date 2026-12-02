@@ -48,7 +48,7 @@
                         <td><%= game.id %></td>
                         <td><%= game.title %></td>
                         <td><%= game.categoria %></td>
-                        <td><img src="<%= game.image %>" height="50" alt=""></td>
+                        <td><a href="#" class="enlace-imagen"><img src="<%= game.image %>" height="50" alt="<%= game.alt %>" data-src="<%= game.image %>"></a></td>
                         <td class="acciones">
                             <a class="enlace-borrar" href="/juegos/<%= game.id %>/borrar">Borrar</a>
                             <form action="/juegos/borrar" method="POST">
@@ -61,6 +61,15 @@
 
             </tbody>
         </table>
+
+        <!-- Dialog: muestra la imagen ampliada al pulsar una miniatura -->
+        <dialog id="dialog-imagen">
+            <figure class="figura-dialog">
+                <img id="imagen-dialog" src="" alt="">
+                <figcaption id="caption-dialog"></figcaption>
+            </figure>
+            <button id="cerrar-dialog">Close</button>
+        </dialog>
   </main>
 
   <!-- Pie común -->

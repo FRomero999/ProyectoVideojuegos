@@ -64,6 +64,55 @@ h1{
     color: var(--color_titulos);
 }
 
+/* Dialog: imagen ampliada al pulsar miniatura */
+dialog#dialog-imagen {
+    border: none;
+    border-radius: var(--radio_tarjeta);
+    box-shadow: 0 0 1rem rgba(0,0,0,.4);
+    padding: 0;
+    max-width: 90vw;
+    max-height: 90vh;
+}
+
+dialog#dialog-imagen::backdrop {
+    background: rgba(0,0,0,.8);
+}
+
+.figura-dialog {
+    margin: 0;
+    padding:2rem;
+    text-align: center;
+}
+
+.figura-dialog img {
+    max-width: 80vw;
+    max-height: 60vh;
+    object-fit: contain;
+    border-radius: var(--radio_tarjeta);
+}
+
+.figura-dialog figcaption {
+    margin-top: .5rem;
+    font-size: 1rem;
+    color: var(--color_fondo);
+}
+
+#cerrar-dialog {
+    display: block;
+    margin: 1rem auto;
+    padding: .4rem 1rem;
+    background-color: var(--color_resaltar);
+    color: black;
+    border: none;
+    border-radius: var(--radio_tarjeta);
+    font-family: inherit;
+    font-weight: bold;
+}
+
+#cerrar-dialog:hover {
+    opacity: .8;
+}
+
 table {
     /* width: calc(var(--ancho_pagina) - 20rem) ;*/
     width : clamp( 500px, 75%, var(--ancho_pagina) );    

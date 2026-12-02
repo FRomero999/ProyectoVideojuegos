@@ -102,5 +102,23 @@ function getCategories() {
   return new Set(getGames().map(game => game.categoria));
 }
 
+/**
+ * Devuelve los juegos con puntuación de metacritic superior a 90.
+ * Útil para mostrar los "Top Games" (últimas novedades destacadas).
+ * @returns {Array} Array de objetos de juego con metacritic > 90
+ */
+function getTopGames() {
+  return getGames().filter(game => game.metacritic > 90);
+}
 
-module.exports = { getGames, saveGame, getGameById, deleteGameById, validateUser, getCategories };
+/**
+ * Devuelve los juegos de una categoría dada.
+ * La comparación es insensible a mayúsculas/minúsculas.
+ * @param {string} categoria Nombre de la categoría a filtrar
+ * @returns {Array} Array de objetos de juego de esa categoría
+ */
+function getGamesByCategory(categoria) {
+  return getGames().filter(game => game.categoria.toLowerCase() === categoria.toLowerCase());
+}
+
+module.exports = { getGames, saveGame, getGameById, deleteGameById, validateUser, getCategories, getTopGames, getGamesByCategory };

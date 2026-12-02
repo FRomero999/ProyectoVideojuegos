@@ -17,6 +17,26 @@ router.get('/', function(req, res, next) {
 });
 
 /*
+ * GET /top
+ * Muestra los "Top Games": juegos con metacritic superior a 90.
+ */
+router.get('/top', function(req, res, next) {
+  const topGames = data.getTopGames();
+  res.render('top-list', { games: topGames });
+});
+
+/*
+ * GET /categorias/:categoria
+ * Muestra los juegos de una categoría concreta. Lee el nombre de la categoría
+ * del path y la usa con data.getGamesByCategory().
+ */
+router.get('/categorias/:categoria', function(req, res, next) {
+  const categoria = req.params.categoria;
+  const juegos = data.getGamesByCategory(categoria);
+  res.render('category', { games: juegos, categoria });
+});
+
+/*
  * GET /game/:id
  * Detalle de un juego concreto. Recibe el id por parámetro de ruta.
  * Si el juego no existe, renderiza la página de error 404.
